@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varuntej Bommeraboina — Software Engineer, Data & AI Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0F16;
+    --bg-alt: #0D1420;
+    --surface: #121B29;
+    --surface-2: #17233470;
+    --line: #24324566;
+    --line-strong: #2E3F57;
+    --text: #E7ECF4;
+    --text-dim: #9AAAC2;
+    --text-faint: #5D6E88;
+    --teal: #5FE3C7;
+    --teal-dim: #5FE3C733;
+    --amber: #F2B84B;
+    --amber-dim: #F2B84B26;
+    --coral: #F0876B;
+    --radius: 3px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, #14243088, transparent 60%),
+      radial-gradient(ellipse 700px 600px at 100% 20%, #1a2a2288, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity:0.28;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 75%);
+  }
+  h1,h2,h3,h4{ font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+  section{ position:relative; z-index:1; }
+
+  ::selection{ background:var(--teal-dim); color:var(--teal); }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:#0A0F16CC;
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .nav-mark{ font-family:'Space Grotesk'; font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; }
+  .nav-mark .dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 12px var(--teal); }
+  .nav-links{ display:flex; gap:36px; font-size:13px; }
+  .nav-links a{ color:var(--text-dim); transition:color .2s; position:relative; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links .idx{ color:var(--text-faint); margin-right:6px; font-family:'IBM Plex Mono'; }
+  .nav-cta{
+    font-size:12px; padding:8px 16px; border:1px solid var(--line-strong); border-radius:var(--radius);
+    font-family:'IBM Plex Mono'; color:var(--teal); transition:all .2s;
+  }
+  .nav-cta:hover{ background:var(--teal-dim); border-color:var(--teal); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:96px 0 64px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--teal); letter-spacing:.06em;
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:24px; height:1px; background:var(--teal); }
+  .hero h1{ font-size:clamp(36px,6vw,64px); line-height:1.04; max-width:920px; }
+  .hero h1 .accent{ color:var(--teal); }
+  .hero-sub{ margin-top:22px; max-width:600px; color:var(--text-dim); font-size:17px; }
+  .hero-actions{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono'; font-size:13px; padding:12px 22px; border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:8px; transition:all .2s; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--teal); color:#04140F; font-weight:600; }
+  .btn-primary:hover{ background:#79ecd3; transform:translateY(-1px); }
+  .btn-ghost{ border-color:var(--line-strong); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* terminal card */
+  .term{
+    margin-top:56px; background:var(--surface); border:1px solid var(--line-strong); border-radius:6px;
+    max-width:640px; overflow:hidden; box-shadow:0 30px 60px -20px #00000090;
+  }
+  .term-bar{ display:flex; gap:6px; padding:11px 14px; border-bottom:1px solid var(--line); background:#0F1826; }
+  .term-bar span{ width:9px; height:9px; border-radius:50%; background:#2E3F57; }
+  .term-body{ padding:18px 20px; font-family:'IBM Plex Mono'; font-size:13px; color:var(--text-dim); }
+  .term-body .prompt{ color:var(--teal); }
+  .term-body .out{ color:var(--text-faint); margin:2px 0 12px 16px; }
+  .caret{ display:inline-block; width:7px; height:14px; background:var(--teal); animation:blink 1s steps(1) infinite; vertical-align:-2px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- METRICS ---------- */
+  .metrics{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:40px 0; }
+  .metrics .wrap{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .metric{ padding-right:20px; }
+  .metric .num{ font-family:'Space Grotesk'; font-size:34px; color:var(--teal); font-weight:700; }
+  .metric .label{ font-size:12.5px; color:var(--text-dim); margin-top:6px; max-width:180px; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:44px; }
+  .sec-head .tag{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber); white-space:nowrap; }
+  .sec-head h2{ font-size:28px; }
+  .sec-head::after{ content:''; flex:1; height:1px; background:var(--line); }
+  section.pad{ padding:96px 0; }
+
+  /* ---------- PIPELINE (signature) ---------- */
+  .pipeline{ padding:100px 0 110px; border-top:1px solid var(--line); }
+  .pipeline-flow{ display:flex; align-items:stretch; gap:0; margin-top:56px; flex-wrap:wrap; }
+  .p-node{
+    flex:1; min-width:210px; background:var(--surface); border:1px solid var(--line-strong); border-radius:8px;
+    padding:26px 22px; position:relative; transition:border-color .3s, transform .3s;
+  }
+  .p-node:hover{ border-color:var(--teal); transform:translateY(-4px); }
+  .p-node .pn-idx{ font-family:'IBM Plex Mono'; font-size:11px; color:var(--text-faint); }
+  .p-node h4{ font-size:16px; margin:10px 0 8px; color:var(--text); }
+  .p-node p{ font-size:13px; color:var(--text-dim); }
+  .p-connector{ width:44px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .p-connector svg{ width:100%; }
+  @media(max-width:880px){ .p-connector{ width:100%; height:36px; } .p-connector svg{ transform:rotate(90deg); width:36px; margin:0 auto; } }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:start; }
+  .about-grid p{ color:var(--text-dim); font-size:15.5px; margin-bottom:16px; }
+  .about-grid strong{ color:var(--text); font-weight:600; }
+  .stack-list{ display:flex; flex-direction:column; gap:0; }
+  .stack-row{ display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); font-size:13.5px; }
+  .stack-row .k{ font-family:'IBM Plex Mono'; color:var(--text-faint); }
+  .stack-row .v{ color:var(--text-dim); text-align:right; max-width:280px; }
+  @media(max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp{ border-left:1px solid var(--line-strong); padding-left:32px; position:relative; margin-bottom:48px; }
+  .xp::before{ content:''; position:absolute; left:-5px; top:4px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--teal); }
+  .xp-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline; }
+  .xp-head h3{ font-size:19px; }
+  .xp-head .when{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--text-faint); }
+  .xp-role{ color:var(--amber); font-size:13px; margin-top:4px; font-family:'IBM Plex Mono'; }
+  .xp ul{ margin:16px 0 0 18px; color:var(--text-dim); font-size:14.5px; }
+  .xp li{ margin-bottom:8px; }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .card{
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:8px; padding:28px;
+    display:flex; flex-direction:column; transition:transform .25s, border-color .25s;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:var(--teal); }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .card h3{ font-size:18px; margin-bottom:6px; }
+  .card .stack{ font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--teal); margin-bottom:14px; }
+  .card p{ color:var(--text-dim); font-size:14px; flex:1; }
+  .card .links{ display:flex; gap:16px; margin-top:18px; font-family:'IBM Plex Mono'; font-size:12px; }
+  .card .links a{ color:var(--text-dim); border-bottom:1px solid transparent; transition:color .2s; }
+  .card .links a:hover{ color:var(--teal); border-color:var(--teal); }
+  .badge{ font-family:'IBM Plex Mono'; font-size:10.5px; padding:3px 8px; border-radius:20px; border:1px solid var(--line-strong); color:var(--text-faint); }
+  @media(max-width:780px){ .proj-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .sg{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:22px; }
+  .sg h4{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber); margin-bottom:14px; text-transform:uppercase; letter-spacing:.05em; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-size:12.5px; padding:6px 11px; background:#0F1826; border:1px solid var(--line-strong); border-radius:20px; color:var(--text-dim); }
+  @media(max-width:780px){ .skill-groups{ grid-template-columns:1fr; } }
+
+  /* ---------- EDUCATION / ACHIEVEMENTS ---------- */
+  .edu-card{ background:var(--surface); border:1px solid var(--line-strong); border-radius:8px; padding:30px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-bottom:20px; }
+  .edu-card h3{ font-size:19px; }
+  .edu-card .school{ color:var(--text-dim); font-size:13.5px; margin-top:6px; }
+  .edu-card .gpa{ font-family:'IBM Plex Mono'; color:var(--teal); font-size:22px; font-weight:600; text-align:right; }
+  .edu-card .gpa small{ display:block; color:var(--text-faint); font-size:11px; font-weight:400; margin-top:4px; }
+  .ach-list{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:8px; }
+  .ach{ display:flex; gap:14px; padding:18px; border:1px solid var(--line); border-radius:8px; }
+  .ach .ico{ color:var(--amber); font-family:'IBM Plex Mono'; font-size:18px; }
+  .ach p{ font-size:13.5px; color:var(--text-dim); }
+  @media(max-width:780px){ .ach-list{ grid-template-columns:1fr; } }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{ text-align:center; padding:120px 0 60px; border-top:1px solid var(--line); }
+  .contact .tag{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber); }
+  .contact h2{ font-size:clamp(30px,5vw,48px); margin:18px 0 22px; }
+  .contact p{ color:var(--text-dim); max-width:480px; margin:0 auto 34px; }
+  .contact-actions{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  footer{ padding:32px 0; border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  footer .flinks{ display:flex; gap:22px; font-family:'IBM Plex Mono'; font-size:12px; color:var(--text-dim); }
+  footer .flinks a:hover{ color:var(--teal); }
+  footer .fnote{ font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--text-faint); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.show{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+
+  @media(max-width:760px){
+    .nav-links{ display:none; }
+    .metrics .wrap{ grid-template-columns:repeat(2,1fr); }
+    .about-grid{ gap:36px; }
+  }
+
+  a:focus-visible, button:focus-visible, .btn:focus-visible{
+    outline:2px solid var(--teal); outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark"><span class="dot"></span>VARUNTEJ.B</div>
+    <div class="nav-links">
+      <a href="#about"><span class="idx">01</span>About</a>
+      <a href="#experience"><span class="idx">02</span>Experience</a>
+      <a href="#work"><span class="idx">03</span>Work</a>
+      <a href="#skills"><span class="idx">04</span>Stack</a>
+      <a href="#education"><span class="idx">05</span>Education</a>
+    </div>
+    <a class="nav-cta" href="#contact">Get in touch →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AVAILABLE FOR SWE / ML &amp; DATA INTERNSHIPS</div>
+    <h1 class="reveal">I turn raw data into <span class="accent">working software</span> — pipelines, models, and the products built on top of them.</h1>
+    <p class="hero-sub reveal">Computer Science undergrad (CGPA 9.32/10, top 4 of 800+) who ships across the stack: Python automation and ML on one end, React/Node products on the other, and GenAI tooling stitching them together. I like problems where the data is messy and the deadline is real.</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="#work">View my work</a>
+      <a class="btn btn-ghost" href="mailto:varuntejbommeraboina@gmail.com">varuntejbommeraboina@gmail.com</a>
+    </div>
+
+    <div class="term reveal">
+      <div class="term-bar"><span></span><span></span><span></span></div>
+      <div class="term-body">
+        <div><span class="prompt">$</span> whoami --stack</div>
+        <div class="out">python · sql · react.js · node.js · langchain · power_bi</div>
+        <div><span class="prompt">$</span> cat achievements.log</div>
+        <div class="out">99% data integrity across 10,000+ records<br>40% latency cut on concurrent AI inference<br>80% fewer redundant network calls @ 500+ users</div>
+        <div><span class="prompt">$</span> <span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="metrics">
+  <div class="wrap">
+    <div class="metric reveal"><div class="num">10K+</div><div class="label">records processed per automation run, 99% data integrity</div></div>
+    <div class="metric reveal"><div class="num">40%</div><div class="label">faster inference on a concurrent GenAI request pipeline</div></div>
+    <div class="metric reveal"><div class="num">80%</div><div class="label">fewer redundant network calls for 500+ concurrent users</div></div>
+    <div class="metric reveal"><div class="num">200+</div><div class="label">DSA problems solved, optimized for time &amp; space complexity</div></div>
+  </div>
+</section>
+
+<section class="pad" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag">01 / ABOUT</span><h2>Comfortable moving up and down the stack</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm <strong>Varuntej Bommeraboina</strong>, a B.Tech Computer Science student at SR University (2023–2027), currently ranked <strong>top 4 of 800+ peers</strong> with a 9.32 CGPA. Most of what I've built lives at the intersection of <strong>data engineering, applied ML, and full-stack product work</strong> — automating a pipeline is only useful if something downstream actually reads the output.</p>
+        <p>On the data and AI side, I've built automation scripts that validated 10,000+ records at 99% integrity, an NLP classifier for fraudulent reviews, and a GenAI application wiring together LangChain, Hugging Face, and REST APIs with async request handling. On the product side, I've shipped a React/TypeScript coding platform serving 500+ concurrent users and a JWT-secured MERN backend with optimized MongoDB indexing.</p>
+        <p>Outside of coursework, I served as <strong>Secretary of CSI at SR University</strong> and contributed to <strong>GirlScript Summer of Code</strong> — both mostly about keeping people and timelines aligned, a skill that transfers directly to shipping software with a team.</p>
+      </div>
+      <div class="reveal">
+        <div class="stack-list">
+          <div class="stack-row"><span class="k">LOCATION</span><span class="v">Warangal, Telangana, India</span></div>
+          <div class="stack-row"><span class="k">FOCUS</span><span class="v">Data pipelines, applied ML, GenAI tooling, full-stack apps</span></div>
+          <div class="stack-row"><span class="k">CORE LANGUAGES</span><span class="v">Python, JavaScript / TypeScript, SQL, Java, C++</span></div>
+          <div class="stack-row"><span class="k">CURRENTLY</span><span class="v">B.Tech CSE @ SR University, expected 2027</span></div>
+          <div class="stack-row"><span class="k">ELSEWHERE</span><span class="v">github.com/varun6579 · leetcode.com/varuntejbommeraboina</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pipeline">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag">HOW I WORK</span><h2>Data in, product out</h2></div>
+    <p class="reveal" style="color:var(--text-dim); max-width:560px; font-size:14.5px;">The shape most of my projects follow — messy input, a validated pipeline, a model or logic layer, and an interface someone actually uses.</p>
+    <div class="pipeline-flow reveal">
+      <div class="p-node">
+        <div class="pn-idx">INPUT</div>
+        <h4>Raw &amp; messy data</h4>
+        <p>System records, reviews, sales logs — unvalidated, inconsistent, often at scale (10,000+ rows).</p>
+      </div>
+      <div class="p-connector"><svg viewBox="0 0 44 20" fill="none"><path d="M0 10H38M38 10L30 4M38 10L30 16" stroke="#2E3F57" stroke-width="1.5"/></svg></div>
+      <div class="p-node">
+        <div class="pn-idx">PROCESS</div>
+        <h4>Pipeline &amp; validation</h4>
+        <p>Python scripts for extraction, parsing, and structuring — built to survive edge cases, not just the demo.</p>
+      </div>
+      <div class="p-connector"><svg viewBox="0 0 44 20" fill="none"><path d="M0 10H38M38 10L30 4M38 10L30 16" stroke="#2E3F57" stroke-width="1.5"/></svg></div>
+      <div class="p-node">
+        <div class="pn-idx">REASON</div>
+        <h4>Model / logic layer</h4>
+        <p>Scikit-learn classifiers, TF-IDF features, or a LangChain + Hugging Face chain doing the actual thinking.</p>
+      </div>
+      <div class="p-connector"><svg viewBox="0 0 44 20" fill="none"><path d="M0 10H38M38 10L30 4M38 10L30 16" stroke="#2E3F57" stroke-width="1.5"/></svg></div>
+      <div class="p-node">
+        <div class="pn-idx">OUTPUT</div>
+        <h4>Interface people use</h4>
+        <p>A Power BI dashboard, a React app, or an API — wherever the insight has to land for someone to act on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag">02 / EXPERIENCE</span><h2>Where I've worked</h2></div>
+
+    <div class="xp reveal">
+      <div class="xp-head"><h3>GAOTek Inc.</h3><span class="when mono">Mar 2024 – Jun 2024</span></div>
+      <div class="xp-role">Software Development &amp; Technical Automation Intern · Remote (New York, US)</div>
+      <ul>
+        <li>Engineered modular Python scripts to automate data extraction, validation, and structuring across 10,000+ records and system pages, achieving 99% data integrity.</li>
+        <li>Debugged production execution paths and resolved data-parsing errors through systematic root-cause analysis, improving pipeline efficiency by 20% and lifting organic search traffic.</li>
+        <li>Worked across Agile sprints with cross-functional teams, documenting code architecture and bottlenecks to support reproducible delivery.</li>
+      </ul>
+    </div>
+
+    <div class="xp reveal">
+      <div class="xp-head"><h3>CSI, SR University</h3><span class="when mono">Aug 2024 – Mar 2025</span></div>
+      <div class="xp-role">Secretary</div>
+      <ul>
+        <li>Ran coordination and communication for the university's Computer Society of India chapter — scheduling, documentation, and cross-team follow-through for 8 months.</li>
+      </ul>
+    </div>
+
+    <div class="xp reveal">
+      <div class="xp-head"><h3>GirlScript Summer of Code</h3><span class="when mono">Oct 2024 – Dec 2024</span></div>
+      <div class="xp-role">Open Source Contributor</div>
+      <ul>
+        <li>Contributed to open-source repositories as part of GSSoC, working within existing codebases and collaborating asynchronously with maintainers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag">03 / SELECTED WORK</span><h2>Things I've built</h2></div>
+    <div class="proj-grid">
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Generative AI Application</h3><span class="badge">Live demo</span></div>
+        <div class="stack">Python · LangChain · Hugging Face · REST APIs · Async</div>
+        <p>An AI-powered app integrating Hugging Face and LangChain through REST APIs for text processing. Async request handling and structured exception logic cut inference response time by 40% and improved reliability under concurrent load.</p>
+        <div class="links"><a href="https://varuntej13.ccbp.tech" target="_blank" rel="noopener">Live demo ↗</a></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>SRU CSI Coding Platform</h3><span class="badge">500+ users</span></div>
+        <div class="stack">React.js · TypeScript · Node.js · REST APIs · CI/CD</div>
+        <p>A component-based frontend serving 500+ concurrent users. SSR, lazy loading, and API-state caching cut redundant network calls by 80%; a strongly-typed UI library eliminated prop-drilling and caught bugs at compile time.</p>
+        <div class="links"><a href="https://github.com/varun6579/sru-csi-platform1" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Real Mart Sales Dashboard</h3><span class="badge">Power BI</span></div>
+        <div class="stack">Power BI · DAX · Power Query · Excel ETL</div>
+        <p>An interactive retail sales dashboard with DAX measures, Power Query transformations, and Excel-based ETL preprocessing — dynamic KPI tracking for revenue trends, validated against the dataset before stakeholder presentation.</p>
+        <div class="links"><a href="https://github.com/varun6579" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Fake Review Detection</h3><span class="badge">ML / NLP</span></div>
+        <div class="stack">Python · Scikit-learn · TF-IDF · SVM</div>
+        <p>An NLP pipeline classifying online reviews as genuine or fraudulent using TF-IDF vectorization and custom feature engineering. Compared Random Forest and SVM to pick the strongest classifier, with results distilled into a clear accuracy comparison.</p>
+        <div class="links"><a href="https://github.com/varun6579" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Developer Community Forum</h3><span class="badge">MERN</span></div>
+        <div class="stack">MongoDB · Express · React · Node · JWT</div>
+        <p>A secure REST API backend with JWT role-based access control and input validation. Indexed MongoDB schema strategically, improving CRUD throughput by 30% under concurrent load, and validated every endpoint through Postman suites.</p>
+        <div class="links"><a href="https://github.com/varun6579/Developer_community_project_2" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag">04 / STACK</span><h2>Tools I reach for</h2></div>
+    <div class="skill-groups">
+      <div class="sg reveal">
+        <h4>Data, ML &amp; GenAI</h4>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Scikit-learn</span>
+          <span class="chip">NLP / TF-IDF</span><span class="chip">LangChain</span><span class="chip">Hugging Face</span>
+          <span class="chip">Power BI / DAX</span><span class="chip">Power Query</span>
+        </div>
+      </div>
+      <div class="sg reveal">
+        <h4>Full-stack &amp; Backend</h4>
+        <div class="chips">
+          <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Node.js</span>
+          <span class="chip">Express.js</span><span class="chip">TypeScript</span><span class="chip">REST APIs</span>
+          <span class="chip">JWT Auth</span><span class="chip">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="sg reveal">
+        <h4>Data &amp; Engineering Practice</h4>
+        <div class="chips">
+          <span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+          <span class="chip">Git / GitHub</span><span class="chip">Postman</span><span class="chip">Agile / SDLC</span>
+          <span class="chip">CI/CD</span><span class="chip">Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag">05 / EDUCATION</span><h2>Education &amp; recognition</h2></div>
+
+    <div class="edu-card reveal">
+      <div>
+        <h3>SR University — B.Tech, Computer Science &amp; Engineering</h3>
+        <div class="school">Warangal, India · Oct 2023 – Jul 2027</div>
+        <div class="school" style="margin-top:6px;">Coursework: Data Structures &amp; Algorithms, Operating Systems, Computer Networks (TCP/IP, Routing, Switching), DBMS, Software Engineering</div>
+      </div>
+      <div class="gpa">9.32/10<small>Rank 4 of 800+</small></div>
+    </div>
+
+    <div class="ach-list">
+      <div class="ach reveal"><div class="ico">✓</div><p>Solved 200+ Data Structures &amp; Algorithms problems on LeetCode, optimizing for time and space complexity.</p></div>
+      <div class="ach reveal"><div class="ico">✓</div><p>Academic Achievement &amp; Gamification Excellence award, 2023–24 academic year (NxtWave CCBP 4.0 Academy).</p></div>
+      <div class="ach reveal"><div class="ico">✓</div><p>Certified in Cisco Cybersecurity Essentials, Generative AI Chatbots, and building enterprise apps with LLMs.</p></div>
+      <div class="ach reveal"><div class="ico">✓</div><p>Ranked top 4 among 800+ Computer Science peers at SR University with a 9.323/10 cumulative CGPA.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="tag reveal">GET IN TOUCH</div>
+    <h2 class="reveal">Let's build something that ships.</h2>
+    <p class="reveal">Open to SWE, ML, and data/BI internships. Fastest way to reach me is email — I usually reply within a day.</p>
+    <div class="contact-actions reveal">
+      <a class="btn btn-primary" href="mailto:varuntejbommeraboina@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/varuntejbommeraboina" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/varun6579" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fnote">© 2026 Bommeraboina Varuntej. Warangal, Telangana, India.</div>
+    <div class="flinks">
+      <a href="mailto:varuntejbommeraboina@gmail.com">Email</a>
+      <a href="tel:+919059304943">+91 90593 04943</a>
+      <a href="https://leetcode.com/varuntejbommeraboina" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
