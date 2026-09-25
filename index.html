@@ -84,6 +84,7 @@
   .hero h1{ font-size:clamp(36px,6vw,64px); line-height:1.04; max-width:920px; }
   .hero h1 .accent{ color:var(--teal); }
   .hero-sub{ margin-top:22px; max-width:600px; color:var(--text-dim); font-size:17px; }
+  .hero-sub strong{ color:var(--text); font-weight:600; }
   .hero-actions{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
   .btn{
     font-family:'IBM Plex Mono'; font-size:13px; padding:12px 22px; border-radius:var(--radius);
@@ -155,6 +156,9 @@
   .xp-role{ color:var(--amber); font-size:13px; margin-top:4px; font-family:'IBM Plex Mono'; }
   .xp ul{ margin:16px 0 0 18px; color:var(--text-dim); font-size:14.5px; }
   .xp li{ margin-bottom:8px; }
+  .xp-current::before{ background:var(--amber); border-color:var(--amber); }
+  .xp-current .when{ color:var(--amber); }
+  .now-badge{ font-family:'IBM Plex Mono'; font-size:10px; color:var(--amber); border:1px solid var(--amber-dim); background:var(--amber-dim); padding:2px 8px; border-radius:20px; margin-left:8px; vertical-align:2px; }
 
   /* ---------- PROJECTS ---------- */
   .proj-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
@@ -244,9 +248,9 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">AVAILABLE FOR SWE / ML &amp; DATA INTERNSHIPS</div>
+    <div class="eyebrow">FULL-STACK AI ENGINEER INTERN @ PHYTOLENSAI</div>
     <h1 class="reveal">I turn raw data into <span class="accent">working software</span> — pipelines, models, and the products built on top of them.</h1>
-    <p class="hero-sub reveal">Computer Science undergrad (CGPA 9.32/10, top 4 of 800+) who ships across the stack: Python automation and ML on one end, React/Node products on the other, and GenAI tooling stitching them together. I like problems where the data is messy and the deadline is real.</p>
+    <p class="hero-sub reveal">Computer Science undergrad (CGPA 9.32/10, top 4 of 800+), currently building production SaaS features at <strong>PhytoLensAI</strong>. I ship across the stack: Python automation and ML on one end, React/Node/Postgres products on the other, and GenAI tooling stitching them together. I like problems where the data is messy and the deadline is real.</p>
     <div class="hero-actions reveal">
       <a class="btn btn-primary" href="#work">View my work</a>
       <a class="btn btn-ghost" href="mailto:varuntejbommeraboina@gmail.com">varuntejbommeraboina@gmail.com</a>
@@ -258,7 +262,7 @@
         <div><span class="prompt">$</span> whoami --stack</div>
         <div class="out">python · sql · react.js · node.js · langchain · power_bi</div>
         <div><span class="prompt">$</span> cat achievements.log</div>
-        <div class="out">99% data integrity across 10,000+ records<br>40% latency cut on concurrent AI inference<br>80% fewer redundant network calls @ 500+ users</div>
+        <div class="out">99% data integrity across 10,000+ records<br>40% latency cut on concurrent AI inference<br>80% fewer redundant network calls @ 500+ users<br>sub-200ms API response times @ heavy concurrent load</div>
         <div><span class="prompt">$</span> <span class="caret"></span></div>
       </div>
     </div>
@@ -270,7 +274,7 @@
     <div class="metric reveal"><div class="num">10K+</div><div class="label">records processed per automation run, 99% data integrity</div></div>
     <div class="metric reveal"><div class="num">40%</div><div class="label">faster inference on a concurrent GenAI request pipeline</div></div>
     <div class="metric reveal"><div class="num">80%</div><div class="label">fewer redundant network calls for 500+ concurrent users</div></div>
-    <div class="metric reveal"><div class="num">200+</div><div class="label">DSA problems solved, optimized for time &amp; space complexity</div></div>
+    <div class="metric reveal"><div class="num">&lt;200ms</div><div class="label">API response times sustained under heavy concurrent load</div></div>
   </div>
 </section>
 
@@ -279,16 +283,17 @@
     <div class="sec-head reveal"><span class="tag">01 / ABOUT</span><h2>Comfortable moving up and down the stack</h2></div>
     <div class="about-grid">
       <div class="reveal">
-        <p>I'm <strong>Varuntej Bommeraboina</strong>, a B.Tech Computer Science student at SR University (2023–2027), currently ranked <strong>top 4 of 800+ peers</strong> with a 9.32 CGPA. Most of what I've built lives at the intersection of <strong>data engineering, applied ML, and full-stack product work</strong> — automating a pipeline is only useful if something downstream actually reads the output.</p>
+        <p>I'm <strong>Varuntej Bommeraboina</strong>, a B.Tech Computer Science student at SR University (2023–2027), currently ranked <strong>top 4 of 800+ peers</strong> with a 9.32 CGPA. I'm presently working onsite as a <strong>Full-Stack AI Engineer Intern at PhytoLensAI</strong>, architecting production SaaS features and the APIs that connect AI models to the UI people actually use. Most of what I've built lives at the intersection of <strong>data engineering, applied ML, and full-stack product work</strong> — automating a pipeline is only useful if something downstream actually reads the output.</p>
         <p>On the data and AI side, I've built automation scripts that validated 10,000+ records at 99% integrity, an NLP classifier for fraudulent reviews, and a GenAI application wiring together LangChain, Hugging Face, and REST APIs with async request handling. On the product side, I've shipped a React/TypeScript coding platform serving 500+ concurrent users and a JWT-secured MERN backend with optimized MongoDB indexing.</p>
         <p>Outside of coursework, I served as <strong>Secretary of CSI at SR University</strong> and contributed to <strong>GirlScript Summer of Code</strong> — both mostly about keeping people and timelines aligned, a skill that transfers directly to shipping software with a team.</p>
       </div>
       <div class="reveal">
         <div class="stack-list">
           <div class="stack-row"><span class="k">LOCATION</span><span class="v">Warangal, Telangana, India</span></div>
+          <div class="stack-row"><span class="k">CURRENTLY</span><span class="v">Full-Stack AI Engineer Intern @ PhytoLensAI</span></div>
           <div class="stack-row"><span class="k">FOCUS</span><span class="v">Data pipelines, applied ML, GenAI tooling, full-stack apps</span></div>
           <div class="stack-row"><span class="k">CORE LANGUAGES</span><span class="v">Python, JavaScript / TypeScript, SQL, Java, C++</span></div>
-          <div class="stack-row"><span class="k">CURRENTLY</span><span class="v">B.Tech CSE @ SR University, expected 2027</span></div>
+          <div class="stack-row"><span class="k">STUDYING</span><span class="v">B.Tech CSE @ SR University, expected 2027</span></div>
           <div class="stack-row"><span class="k">ELSEWHERE</span><span class="v">github.com/varun6579 · leetcode.com/varuntejbommeraboina</span></div>
         </div>
       </div>
@@ -331,6 +336,16 @@
 <section class="pad" id="experience">
   <div class="wrap">
     <div class="sec-head reveal"><span class="tag">02 / EXPERIENCE</span><h2>Where I've worked</h2></div>
+
+    <div class="xp xp-current reveal">
+      <div class="xp-head"><h3>PhytoLensAI<span class="now-badge">CURRENT</span></h3><span class="when mono">Sep 2026 – Present</span></div>
+      <div class="xp-role">Full-Stack AI Engineer Intern · Onsite</div>
+      <ul>
+        <li>Architect production-ready full-stack SaaS features and backend application logic using Node.js, TypeScript, React.js, and PostgreSQL (Neon).</li>
+        <li>Design and document secure RESTful APIs that handle complex JSON payloads, enabling low-latency communication between AI models and dynamic UI components.</li>
+        <li>Optimize database query execution and application state management to sustain sub-200ms API response times under heavy concurrent load.</li>
+      </ul>
+    </div>
 
     <div class="xp reveal">
       <div class="xp-head"><h3>GAOTek Inc.</h3><span class="when mono">Mar 2024 – Jun 2024</span></div>
@@ -427,7 +442,7 @@
       <div class="sg reveal">
         <h4>Data &amp; Engineering Practice</h4>
         <div class="chips">
-          <span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+          <span class="chip">PostgreSQL (Neon)</span><span class="chip">MongoDB</span><span class="chip">MySQL</span>
           <span class="chip">Git / GitHub</span><span class="chip">Postman</span><span class="chip">Agile / SDLC</span>
           <span class="chip">CI/CD</span><span class="chip">Linux</span>
         </div>
@@ -462,7 +477,7 @@
   <div class="wrap">
     <div class="tag reveal">GET IN TOUCH</div>
     <h2 class="reveal">Let's build something that ships.</h2>
-    <p class="reveal">Open to SWE, ML, and data/BI internships. Fastest way to reach me is email — I usually reply within a day.</p>
+    <p class="reveal">Currently interning as a Full-Stack AI Engineer at PhytoLensAI — open to full-time SWE, ML, and data/BI roles from 2027. Fastest way to reach me is email — I usually reply within a day.</p>
     <div class="contact-actions reveal">
       <a class="btn btn-primary" href="mailto:varuntejbommeraboina@gmail.com">Email me</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/varuntejbommeraboina" target="_blank" rel="noopener">LinkedIn ↗</a>
